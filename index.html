@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mi Primer Mapa</title>
+    
+    <!-- Traemos las reglas de diseño de Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <style>
+        /* Aquí decimos que el mapa ocupe toda la pantalla */
+        body { margin: 0; padding: 0; }
+        #mi_mapa { height: 100vh; width: 100vw; }
+    </style>
+</head>
+<body>
+
+    <!-- Este es el lugar donde se dibujará el mapa -->
+    <div id="mi_mapa"></div>
+
+    <!-- Traemos las herramientas de Leaflet -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+        // 1. Inicializar el mapa: 
+        // [4.6, -74.0] son coordenadas de Bogotá. 12 es el zoom.
+        var map = L.map('mi_mapa').setView([4.62, -74.07], 12);
+
+        // 2. Cargar el dibujo del mapa (las baldosas/tiles)
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap'
+        }).addTo(map);
+
+        // 3. Poner una marca en un lugar
+        L.marker([4.62, -74.07]).addTo(map)
+            .bindPopup('¡Logré crear mi primer mapa!')
+            .openPopup();
+    </script>
+
+</body>
+</html>
